@@ -25,7 +25,12 @@ export const STAMP_IDS = [
   'stamp_curiosity',
   'stamp_party',
   'stamp_center',
+  // Selo especial de um lugar só (não segue stamp_<categoria>).
+  'stamp_macro',
 ] as const;
+
+/** Tipos do stamp_catalog: um por categoria, mais o dos selos especiais. */
+export const STAMP_TYPES = [...ZANZAR_CATEGORIES, 'special'] as const;
 
 export type StampId = (typeof STAMP_IDS)[number];
 

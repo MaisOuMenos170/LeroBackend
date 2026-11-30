@@ -100,5 +100,16 @@
       "url": "https://www.curitiba.pr.gov.br/noticias/obras-no-parque-passauna-melhoram-a-acessibilidade-e-aumentam-a-seguranca/82933"
     },
     "checkedAt": "2026-11-25"
+  },
+  "ChIJ0_TE8frk3JQRZQV_yY9JwS8": {
+    "features": [
+      "accessible_restroom",
+      "accessible_parking"
+    ],
+    "source": {
+      "label": "Google Maps, ficha do auditório",
+      "url": "https://www.google.com/maps/place/?q=place_id:ChIJ0_TE8frk3JQRZQV_yY9JwS8"
+    },
+    "checkedAt": "2026-11-29"
   }
 }

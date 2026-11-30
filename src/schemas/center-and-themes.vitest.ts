@@ -16,8 +16,8 @@ describe("center category", () => {
         expect(STAMP_IDS).toContain("stamp_center");
     });
 
-    it("has one stamp per category", () => {
-        expect([...STAMP_IDS]).toEqual(ZANZAR_CATEGORIES.map((category) => `stamp_${category}`));
+    it("has one stamp per category, plus the special ones", () => {
+        expect([...STAMP_IDS]).toEqual([...ZANZAR_CATEGORIES.map((category) => `stamp_${category}`), "stamp_macro"]);
     });
 
     it("accepts stamp_center as a stamp id", () => {

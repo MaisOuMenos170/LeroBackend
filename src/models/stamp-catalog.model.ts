@@ -1,10 +1,10 @@
 import { Schema, model, InferSchemaType, Types } from "mongoose";
-import { STAMP_IDS, ZANZAR_CATEGORIES } from "../constants/zanzar-categories";
+import { STAMP_IDS, STAMP_TYPES } from "../constants/zanzar-categories";
 
 const stampCatalogSchema = new Schema(
     {
         stampId: { type: String, enum: STAMP_IDS, required: true },
-        stampType: { type: String, enum: ZANZAR_CATEGORIES, required: true },
+        stampType: { type: String, enum: STAMP_TYPES, required: true },
         label: { type: String, required: true },
         imageUrl: { type: String, required: true },
         sortOrder: { type: Number, required: true, min: 0 },

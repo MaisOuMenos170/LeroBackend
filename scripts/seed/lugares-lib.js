@@ -92,7 +92,8 @@ function buildPlaceDocument(raw, existing) {
     photos: stripProxyUrl(placeFields.photos),
     zanzar: {
       category,
-      stampId,
+      // O catálogo pode dar um selo especial ao lugar (`stampId`), que vence o da categoria.
+      stampId: raw.stampId ?? stampId,
       tags: Array.isArray(catalogTags) ? catalogTags : [],
       checkInCount: existingZanzar?.checkInCount ?? 0,
       impressionCounts: existingZanzar?.impressionCounts ?? {},
