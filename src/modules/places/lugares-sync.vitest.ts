@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { describe, expect, it } from "vitest";
+import { STAMP_IDS } from "../../constants/zanzar-categories.js";
 
 // lugares-lib.js is a mongosh script: it pulls its helpers in with load() and defines globals instead of exporting.
 const seedDir = path.resolve(__dirname, "../../../scripts/seed");
@@ -67,5 +68,18 @@ describe("syncPlaces", () => {
         // 10 catalog entries out of 10 catalog places: fine. Counting the 30 community places would make this abort.
         expect(() => syncPlaces(db, catalogPlaces.map((p) => catalogEntry(p.place_id)))).not.toThrow();
         expect(db.docs).toHaveLength(40);
+    });
+});
+
+describe("special stamp in the catalog", () => {
+    const lib = globalThis as Record<string, any>;
+    const catalog = JSON.parse(fs.readFileSync(path.resolve(seedDir, "../../data/lugares.json"), "utf8"));
+    const auditorium = catalog.find((place: Doc) => place.place_id === "ChIJ0_TE8frk3JQRZQV_yY9JwS8");
+
+    it("wins over the stamp of the category", () => {
+        const doc = lib.buildPlaceDocument(auditorium, null);
+        expect(doc.zanzar).toMatchObject({ category: "curiosity", stampId: "stamp_macro" });
+        expect(STAMP_IDS).toContain(doc.zanzar.stampId);
+        expect(doc.geoLocation.coordinates).toEqual([-49.2520456, -25.4517055]);
     });
 });

@@ -38,6 +38,7 @@ const stampCatalog = [
   { stampId: 'stamp_curiosity', stampType: 'curiosity', label: 'Curiosidade', imageUrl: '/assets/stamps/curiosity.png', sortOrder: 8, isActive: true },
   { stampId: 'stamp_party', stampType: 'party', label: 'Festas', imageUrl: '/assets/stamps/party.png', sortOrder: 9, isActive: true },
   { stampId: 'stamp_center', stampType: 'center', label: 'Centro', imageUrl: '/assets/stamps/center.png', sortOrder: 10, isActive: true },
+  { stampId: 'stamp_macro', stampType: 'special', label: 'Selo Macro', imageUrl: '/assets/stamps/macro.png', sortOrder: 11, isActive: true },
 ];
 
 const stampResults = stampCatalog.map((stamp) =>

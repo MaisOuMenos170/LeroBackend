@@ -19,6 +19,10 @@ Se o seed falhar com `Document failed validation`, o validador da collection no 
 
 Variável opcional: `LUGARES_URL` (URL alternativa do JSON no sync).
 
+### Selo especial (`stampId`)
+
+Um lugar do `lugares.json` pode ter o campo `stampId` com um selo só dele (ex.: `stamp_macro`, no Auditório John Henry Newman), que precisa existir em `STAMP_IDS` e no `stampCatalog` do seed. Sem o campo, o selo vem da categoria. Como o `sync:lugares` espelha o JSON do GitHub (`CacheGoogleMaps`), o lugar e o campo precisam estar lá também.
+
 ### Acessibilidade dos lugares (`accessibility`)
 
 `places.accessibility` diz que recursos de acessibilidade um lugar **tem, confirmados por uma fonte**: `{ features: [...], source: { label, url }, checkedAt }`. Os recursos possíveis estão em `src/constants/place-accessibility.ts` (rampa, elevador, banheiro adaptado, piso tátil, braille, audiodescrição, parquinho inclusivo etc.).
